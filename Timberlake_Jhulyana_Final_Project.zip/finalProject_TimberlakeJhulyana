@@ -1,0 +1,190 @@
+# Jhulyana Timberlake
+# 12/10/2026
+# Final Project - Bobby's Haunted House Escape
+# A choice-based game where Bobby must explore a haunted house
+# and find a way to escape before the ghosts catch him.
+
+import random
+import time
+
+
+# Main character dictionary
+bobby = {
+    "name": "Bobby",
+    "bravery": 0,
+    "has_key": False,
+    "has_flashlight": False,
+    "escaped": False
+}
+
+
+# Display a spooky message
+def spooky_message():
+    messages = [
+        "A ghostly shadow moves across the wall!",
+        "You hear footsteps coming from upstairs...",
+        "A door suddenly slams behind you!",
+        "The lights flicker and something whispers your name..."
+    ]
+
+    print(random.choice(messages))
+    time.sleep(1)
+
+
+# Ask the player to make a choice
+def get_choice(question, option1, option2):
+    print("\n" + question)
+    print("1.", option1)
+    print("2.", option2)
+
+    choice = input("Enter 1 or 2: ")
+
+    while choice != "1" and choice != "2":
+        print("Invalid choice. Please enter 1 or 2.")
+        choice = input("Enter 1 or 2: ")
+
+    return choice
+
+
+# Explore the library
+def library():
+    print("\nBobby enters a dusty library filled with old books.")
+    spooky_message()
+
+    choice = get_choice(
+        "What should Bobby do?",
+        "Search the bookshelves",
+        "Run back to the hallway"
+    )
+
+    if choice == "1":
+        print("\nBobby searches the shelves and finds an old silver key!")
+        bobby["has_key"] = True
+        bobby["bravery"] += 1
+    else:
+        print("\nBobby runs away but becomes more determined to escape.")
+        bobby["bravery"] += 1
+
+
+# Explore the kitchen
+def kitchen():
+    print("\nBobby enters the creepy kitchen.")
+    print("There are strange noises coming from the cabinets.")
+
+    choice = get_choice(
+        "What should Bobby do?",
+        "Search the cabinets",
+        "Grab a flashlight from the counter"
+    )
+
+    if choice == "1":
+        print("\nBobby finds an old silver key inside a cabinet!")
+        bobby["has_key"] = True
+        bobby["bravery"] += 1
+    else:
+        print("\nBobby grabs a flashlight to help him see in the dark.")
+        bobby["has_flashlight"] = True
+        bobby["bravery"] += 1
+
+
+# Explore the upstairs room
+def upstairs():
+    print("\nBobby walks upstairs and enters a dark bedroom.")
+    spooky_message()
+
+    choice = get_choice(
+        "What should Bobby do?",
+        "Look under the bed",
+        "Open the mysterious closet"
+    )
+
+    if choice == "1":
+        print("\nBobby finds a hidden key under the bed!")
+        bobby["has_key"] = True
+        bobby["bravery"] += 1
+    else:
+        print("\nA friendly ghost appears and points toward the front door.")
+        bobby["bravery"] += 2
+
+
+# Try to escape the haunted house
+def escape_house():
+    print("\nBobby finally reaches the front door.")
+    spooky_message()
+
+    if bobby["has_key"]:
+        print("\nBobby uses the silver key to unlock the door!")
+        print("He runs outside just as the sun begins to rise.")
+        bobby["escaped"] = True
+        print("\n🎉 YOU WIN! Bobby escaped the haunted house!")
+    else:
+        print("\nThe front door is locked!")
+        print("Bobby needs to find a key before he can escape.")
+
+        choice = get_choice(
+            "What should Bobby do?",
+            "Search the basement",
+            "Try to find another way out"
+        )
+
+        if choice == "1":
+            print("\nBobby enters the basement.")
+            spooky_message()
+            print("He finds a silver key hidden inside an old box!")
+            bobby["has_key"] = True
+            bobby["bravery"] += 1
+            print("\nBobby unlocks the front door and escapes!")
+            bobby["escaped"] = True
+            print("\n🎉 YOU WIN! Bobby escaped the haunted house!")
+        else:
+            print("\nBobby finds a window and climbs outside!")
+            bobby["escaped"] = True
+            print("\n🎉 YOU WIN! Bobby escaped the haunted house!")
+
+
+# Main function that runs the game
+def main():
+    print("=" * 40)
+    print(" BOBBY'S HAUNTED HOUSE ESCAPE ")
+    print("=" * 40)
+
+    print("\nBobby wakes up inside an abandoned haunted house.")
+    print("The front door is locked, and spooky noises fill the halls.")
+    print("He must make choices to find a way out!")
+    time.sleep(1)
+
+    spooky_message()
+
+    choice = get_choice(
+        "Where should Bobby explore first?",
+        "The dusty library",
+        "The creepy kitchen"
+    )
+
+    if choice == "1":
+        library()
+    else:
+        kitchen()
+
+    choice = get_choice(
+        "Bobby hears footsteps upstairs. Should he investigate?",
+        "Explore the upstairs bedroom",
+        "Go straight to the front door"
+    )
+
+    if choice == "1":
+        upstairs()
+
+    escape_house()
+
+    print("\nBobby's final stats:")
+    print("Bravery:", bobby["bravery"])
+    print("Found a key:", bobby["has_key"])
+    print("Has flashlight:", bobby["has_flashlight"])
+    print("Escaped:", bobby["escaped"])
+
+    print("\nThanks for playing!")
+
+
+# Start the game
+main()

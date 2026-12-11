@@ -1,0 +1,17 @@
+﻿AI Chat Documentation
+
+
+LLM Name: ChatGPT
+Model: GPT-6
+
+
+Prompt 1:
+I want to make a Python choice game about a boy named Bobby escaping a haunted house. I want to use functions, dictionaries, random, and time. Can you help me brainstorm some ideas for the game?
+
+
+Prompt 2:
+I made my haunted house game in Python. Can you help me check the code for errors and make sure it meets my assignment requirements?
+
+
+Prompt 3:
+Can you help me debug my code and explain what I need to fix so the game runs correctly?
